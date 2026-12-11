@@ -1,0 +1,2 @@
+﻿域名,探测URL,手机框CSS,发送钮CSS,备注,步骤
+aippt.cn,https://www.aippt.cn/,#custom-validation_account,text:获取验证码,点免费注册; 切切换短信验证码登录 ; 切切换短信验证码登录,button.btn-register||div.header-actions||button.btn-login||div.dialog-login-change-group||div.dialog-login-change-btn
