@@ -1,0 +1,8 @@
+﻿运行时间,站点,结果,接口返回,耗时(秒),备注
+2026-12-11 23:43:14,acaids,成功,"{""success"": true, ""code"": ""OK"", ""message"": ""success"", ""data"": {""phone"": ""13848927023"", ""ttlSeconds"": 300}}",5.9,
+2026-12-11 23:43:14,jiaotuai,成功,"{""code"": 200, ""msg"": ""发送成功"", ""data"": null}",7.1,
+2026-12-11 23:43:14,updream,成功,"{""success"": true, ""message"": ""验证码已发送""}",24.3,
+2026-12-11 23:43:14,tiangong,异常,,123.7,"ElementNotFoundError: 
+没有找到元素。
+method: ele()
+args: {'locator': 'css:input[placeholder=""请输入手机号""]', 'index': 1, 'timeout': 8}"
