@@ -153,6 +153,12 @@ def main():
     ap.add_argument('--show', action='store_true', help='显示浏览器窗口')
     args = ap.parse_args()
 
+    # 0) 云端验证模式：--scope func:acaids,jiaotuai 直接跑生成的函数
+    if args.scope and args.scope.startswith('func:'):
+        import cloud_verify
+        names = [x.strip() for x in args.scope[5:].split(',') if x.strip()]
+        return cloud_verify.run(names, args.send, dry=not args.send, headless=not args.show)
+
     if args.clean:
         items = read_clean()
         for i, c in enumerate(items, 1):
