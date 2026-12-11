@@ -1,0 +1,5 @@
+﻿域名,探测URL,手机框CSS,发送钮CSS,备注,步骤
+aippt.cn,https://www.aippt.cn/,#custom-validation_account,text:获取验证码,点免费注册; 切切换短信验证码登录 ; 切切换短信验证码登录; 响应成功,button.btn-register||div.header-actions||button.btn-login||div.dialog-login-change-group||div.dialog-login-change-btn
+acaids.com,https://www.acaids.com/login,#phone,button.text-sm,走/login; 响应成功,
+jiaotuai.cn,https://www.jiaotuai.cn/,#phone,text:获取验证码,响应成功,div.ml-auto||button.inline-flex
+updream.cn,https://www.updream.cn/login,"input[placeholder=""手机号""]",button.-u-btn,响应成功,div._root_1wb57_1||div._actions_1wb57_28
