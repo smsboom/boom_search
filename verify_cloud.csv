@@ -6,3 +6,4 @@
 没有找到元素。
 method: ele()
 args: {'locator': 'css:input[placeholder=""请输入手机号""]', 'index': 1, 'timeout': 8}"
+2026-12-11 23:49:08,tiangong,成功,"{""code"": 0, ""msg"": ""请求成功"", ""data"": {}, ""request_id"": ""b42fc54dac02f579""}",28.0,
