@@ -1,4 +1,4 @@
-DrissionPage
+DrissionPage==4.1.0.4
 requests
 opencv-python
 numpy
