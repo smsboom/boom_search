@@ -1,5 +1,5 @@
-﻿域名,探测URL,手机框CSS,发送钮CSS,备注,步骤
-aippt.cn,https://www.aippt.cn/,#custom-validation_account,text:获取验证码,点免费注册; 切切换短信验证码登录 ; 切切换短信验证码登录; 响应成功,button.btn-register||div.header-actions||button.btn-login||div.dialog-login-change-group||div.dialog-login-change-btn
-acaids.com,https://www.acaids.com/login,#phone,button.text-sm,走/login; 响应成功,
-jiaotuai.cn,https://www.jiaotuai.cn/,#phone,text:获取验证码,响应成功,div.ml-auto||button.inline-flex
-updream.cn,https://www.updream.cn/login,"input[placeholder=""手机号""]",button.-u-btn,响应成功,div._root_1wb57_1||div._actions_1wb57_28
+﻿域名,探测URL,手机框CSS,发送钮CSS,备注,步骤,验证,接口
+aippt.cn,https://www.aippt.cn/,#custom-validation_account,text:获取验证码,点免费注册; 切切换短信验证码登录 ; 切切换短信验证码登录; 响应成功,button.btn-register||div.header-actions||button.btn-login||div.dialog-login-change-group||div.dialog-login-change-btn,2/2 成功,https://www.aippt.cn/users/sms/send
+acaids.com,https://www.acaids.com/login,#phone,button.text-sm,走/login; 响应成功,,4/4 成功,https://www.acaids.com/api/auth/sms/send
+jiaotuai.cn,https://www.jiaotuai.cn/,#phone,text:获取验证码,响应成功,div.ml-auto||button.inline-flex,3/3 成功,https://api.jiaotuai.cn/api/v1/user/sendPhoneCode
+updream.cn,https://www.updream.cn/login,"input[placeholder=""手机号""]",button.-u-btn,响应成功,div._root_1wb57_1||div._actions_1wb57_28,3/4 成功（1次165号段被拒）,https://www.updream.cn/api/auth/send-sms-code
