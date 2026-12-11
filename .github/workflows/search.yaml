@@ -1,0 +1,135 @@
+name: run_search
+
+on:
+  workflow_dispatch:
+    inputs:
+      nav_sites:
+        description: '填 1 抓内置导航站（AI/工具目录优先）'
+        required: false
+        default: ''
+      nav:
+        description: '指定导航站，多个用逗号，如 https://www.hao123.com'
+        required: false
+        default: ''
+      url:
+        description: '直接探测的网址，多个用逗号'
+        required: false
+        default: ''
+      scope:
+        description: '候选范围: all / 1-20 / 3 / URL 片段'
+        required: false
+        default: 'all'
+      max:
+        description: '本次最多探测几个（0=不限）'
+        required: false
+        default: '20'
+      limit:
+        description: '每个导航站最多收多少条'
+        required: false
+        default: '50'
+      send:
+        description: '真实点一次获取验证码的手机号，留空=只静态探测'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  run-search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TZ: Asia/Shanghai
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Chinese Fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk fonts-noto-color-emoji
+          sudo fc-cache -f -v
+
+      - name: Set UTF-8 Environment
+        run: |
+          echo "LANG=zh_CN.UTF-8" >> $GITHUB_ENV
+          echo "LC_ALL=C.UTF-8" >> $GITHUB_ENV
+          echo "PYTHONUTF8=1" >> $GITHUB_ENV
+          echo "PYTHONIOENCODING=utf-8" >> $GITHUB_ENV
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run search
+        env:
+          BROWSER_PATH: /usr/bin/google-chrome
+          IN_NAV_SITES: ${{ github.event.inputs.nav_sites }}
+          IN_NAV: ${{ github.event.inputs.nav }}
+          IN_URL: ${{ github.event.inputs.url }}
+          IN_SCOPE: ${{ github.event.inputs.scope }}
+          IN_MAX: ${{ github.event.inputs.max }}
+          IN_LIMIT: ${{ github.event.inputs.limit }}
+          IN_SEND: ${{ github.event.inputs.send }}
+        run: |
+          ARGS=()
+          [ -n "$IN_NAV_SITES" ] && ARGS+=(--nav-sites)
+          [ -n "$IN_NAV" ]       && ARGS+=(--nav "$IN_NAV")
+          [ -n "$IN_URL" ]       && ARGS+=(--url "$IN_URL")
+          [ -n "$IN_SCOPE" ]     && ARGS+=(--scope "$IN_SCOPE")
+          [ -n "$IN_MAX" ]       && ARGS+=(--max "$IN_MAX")
+          [ -n "$IN_LIMIT" ]     && ARGS+=(--limit "$IN_LIMIT")
+          [ -n "$IN_SEND" ]      && ARGS+=(--send "$IN_SEND")
+          echo "python main.py ${ARGS[@]}"
+          python main.py "${ARGS[@]}"
+
+      - name: Show results in log
+        if: always()
+        run: |
+          echo "===== 本次运行日志 ====="
+          if [ -f search.log ] && grep -q 'RUN START' search.log; then
+            awk '/RUN START/{buf=""} {buf=buf $0 ORS} END{printf "%s", buf}' search.log
+          elif [ -f search.log ]; then
+            cat search.log
+          fi
+          echo "===== 干净站点（clean_sites.csv）====="
+          [ -f clean_sites.csv ] && cat clean_sites.csv || echo '(空)'
+          echo "===== 候选池规模 ====="
+          [ -f candidates.csv ] && wc -l candidates.csv || echo '(空)'
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: search-results-${{ github.run_number }}
+          path: |
+            search_result.csv
+            clean_sites.csv
+            candidates.csv
+            search.log
+          if-no-files-found: warn
+
+      - name: Commit results
+        if: always()
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add -A
+          git diff-index --quiet HEAD || git commit -m "search: update candidates/results [skip ci]"
+
+      - name: Push changes
+        if: always()
+        uses: ad-m/github-push-action@v0.8.0
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          branch: main
