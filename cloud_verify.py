@@ -96,9 +96,11 @@ def run(names, phone, dry=False, headless=True):
                     note = why or ''
                     (ok_list if good else fail_list).append(name)
             except Exception as e:
+                import traceback
                 result = '异常'
-                note = '%s: %s' % (type(e).__name__, str(e)[:120])
+                note = '%s: %s' % (type(e).__name__, str(e).replace('\n', ' ')[:160])
                 fail_list.append(name)
+                print('      堆栈: %s' % traceback.format_exc().replace('\n', ' | ')[-300:])
             cost = round(time.time() - t0, 1)
             body = body_str(res)[:300]
             print('[%s] %-12s %-6s %5.1fs %s' % ('OK ' if result in ('成功', 'dry-run') else 'BAD',
